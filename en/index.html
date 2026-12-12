@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Volker</title>
+<meta name="description" content="Mark Volker: metal, RPG dice, games and stories told after midnight.">
+<link rel="canonical" href="https://markvolker.com.br/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://markvolker.com.br/">
+<link rel="alternate" hreflang="en" href="https://markvolker.com.br/en/">
+<link rel="alternate" hreflang="x-default" href="https://markvolker.com.br/">
+<meta name="theme-color" content="#0b0807">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Mark Volker">
+<meta property="og:title" content="Mark Volker">
+<meta property="og:description" content="Metal, RPG, games and alternative fashion. Meet Mark and talk partnerships.">
+<meta property="og:url" content="https://markvolker.com.br/en/">
+<meta property="og:image" content="https://markvolker.com.br/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://markvolker.com.br/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plano: noite de vela. Fundo quase preto puxado para o café, texto em pergaminho, sépia para o que é secundário, carmesim só para sangue e chamas. Uma coluna estreita como um grimório, com névoa viva atrás. */
+:root{--noite:#0b0807;--cafe:#1c130f;--cafe-claro:#2a1d16;--sepia:#b39470;--pergaminho:#eadcc4;--carmesim:#a3111f;--brasa:#d42a36;--fraktur:"UnifrakturMaguntia","Old English Text MT",serif;--serif:"Cormorant Garamond","Garamond","Georgia",serif;--mono:"IBM Plex Mono",ui-monospace,"Consolas",monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--noite)}
+body{margin:0;background:var(--noite);color:var(--pergaminho);font-family:var(--serif);font-size:1.25rem;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:4px}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:500}
+.wrap{width:min(100% - 2.5rem, 46rem);margin-inline:auto;position:relative;z-index:2}
+.rotulo{font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sepia)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#nevoa{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vinheta{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(163,17,31,.10),transparent 32rem),radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+.grao{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+<canvas id="nevoa" aria-hidden="true"></canvas>
+<div class="vinheta" aria-hidden="true"></div>
+<div class="grao" aria-hidden="true"></div>
+
+<style>
+.topo{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0}
+.topo nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.topo nav a{text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sepia);transition:color .3s}
+.topo nav a:hover{color:var(--brasa)}
+.topo nav a.idioma{border:1px solid rgba(179,148,112,.5);padding:.2rem .55rem;color:var(--pergaminho)}
+.selo{width:2.2rem;height:2.2rem;flex:none}
+</style>
+<header class="wrap topo">
+  <svg class="selo" viewBox="0 0 40 40" aria-label="MV seal">
+    <circle cx="20" cy="20" r="18.5" fill="none" stroke="#a3111f" stroke-width="1"/>
+    <circle cx="20" cy="20" r="15" fill="none" stroke="#b39470" stroke-width=".5" stroke-dasharray="1 2"/>
+    <text x="20" y="26" text-anchor="middle" font-family="UnifrakturMaguntia, serif" font-size="17" fill="#eadcc4">MV</text>
+  </svg>
+  <nav aria-label="Sections">
+    <a href="#quem">Who</a>
+    <a href="#dominios">Realms</a>
+    <a href="#parcerias">Partnerships</a>
+    <a href="#galeria">Gallery</a>
+    <a href="#encontre">Find</a>
+    <a class="idioma" href="/" hreflang="pt-BR" lang="pt-BR" data-goatcounter-click="trocar-idioma-pt">PT</a>
+  </nav>
+</header>
+
+<style>
+.hero{padding:clamp(3rem,9vw,6rem) 0 clamp(3rem,8vw,5rem);text-align:left;width:min(100% - 2.5rem, 62rem);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(2rem,5vw,4rem);align-items:center}
+.hero-texto{min-width:0}
+.retrato{margin:0;width:clamp(13rem,26vw,17rem);position:relative}
+.retrato .moldura{aspect-ratio:3/4;border-radius:50% 50% 0 0 / 34% 34% 0 0;overflow:hidden;border:1px solid var(--carmesim);outline:1px solid rgba(179,148,112,.35);outline-offset:6px;background:radial-gradient(ellipse at 50% 30%,var(--cafe-claro),var(--noite) 75%);display:grid;place-items:center;box-shadow:0 0 60px rgba(163,17,31,.25)}
+.retrato .moldura{position:relative}
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.3) contrast(1.06) brightness(.92);opacity:0;transition:opacity 1.4s ease}
+.retrato img.ativo{opacity:1}
+.retrato .moldura::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(11,8,7,.55));pointer-events:none}
+.pontos{display:flex;justify-content:center;gap:.55rem;margin-top:1rem}
+.pontos button{width:.6rem;height:.6rem;padding:0;border-radius:50%;border:1px solid var(--sepia);background:transparent;cursor:pointer;transition:background .3s,border-color .3s}
+.pontos button[aria-current="true"]{background:var(--carmesim);border-color:var(--brasa)}
+.retrato .vazio{display:grid;justify-items:center;gap:.6rem;text-align:center;padding:1rem}
+.retrato .vazio svg{width:58%;height:auto;opacity:.55}
+.retrato figcaption{margin-top:1.1rem;text-align:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sepia)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.retrato{order:-1;justify-self:start;width:min(13rem,60vw)}}
+.hero .rotulo{display:block;margin-bottom:1.5rem}
+.nome{font-family:var(--fraktur);font-weight:400;font-size:clamp(4rem,14vw,8.5rem);line-height:.86;letter-spacing:.01em;color:var(--pergaminho);text-shadow:0 0 40px rgba(163,17,31,.35)}
+.nome span{display:block}
+.nome span:last-child{padding-left:clamp(1.5rem,9vw,5.5rem);color:var(--carmesim);text-shadow:0 0 28px rgba(212,42,54,.45);animation:chama 6s ease-in-out infinite}
+@keyframes chama{0%,100%{text-shadow:0 0 28px rgba(212,42,54,.45)}45%{text-shadow:0 0 18px rgba(212,42,54,.25)}55%{text-shadow:0 0 36px rgba(212,42,54,.6)}}
+.gota{display:block;width:clamp(8rem,30vw,14rem);height:2.6rem;margin:1.4rem 0 0 clamp(1.5rem,9vw,5.5rem)}
+.gota path{stroke:var(--carmesim);fill:var(--carmesim)}
+.lema{font-style:italic;font-size:clamp(1.4rem,3.6vw,1.9rem);line-height:1.35;max-width:30ch;margin:1.6rem 0 0;color:var(--pergaminho)}
+.lema em{font-style:normal;color:var(--sepia)}
+.acoes{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.4rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:.85rem 1.3rem;border:1px solid var(--carmesim);color:var(--pergaminho);background:linear-gradient(180deg,rgba(163,17,31,.28),rgba(163,17,31,.08));transition:background .3s,border-color .3s,transform .3s}
+.btn:hover{background:var(--carmesim);border-color:var(--brasa);transform:translateY(-2px)}
+.btn.fantasma{border-color:rgba(179,148,112,.45);background:transparent}
+.btn.fantasma:hover{background:var(--cafe-claro);border-color:var(--sepia)}
+.btn svg{width:1rem;height:1rem;flex:none}
+</style>
+<main>
+<section class="wrap hero" aria-labelledby="titulo">
+  <div class="hero-texto">
+  <span class="rotulo">markvolker.com.br &nbsp;·&nbsp; forged in eternal shadows</span>
+  <h1 class="nome" id="titulo"><span>Mark</span><span>Volker</span></h1>
+  <svg class="gota" viewBox="0 0 220 42" aria-hidden="true">
+    <path d="M0 2 H220" stroke-width="1.5" fill="none"/>
+    <path d="M38 2 C38 12 34 16 34 22 a4 4 0 0 0 8 0 C42 16 38 12 38 2Z"/>
+    <path d="M120 2 C120 18 116 26 116 33 a4.5 4.5 0 0 0 9 0 C125 26 120 18 120 2Z"/>
+    <path d="M176 2 C176 8 174 10 174 13 a2.6 2.6 0 0 0 5.2 0 C179 10 176 8 176 2Z"/>
+  </svg>
+  <p class="lema">Metal, twenty-sided dice and stories told <em>after midnight.</em></p>
+  <div class="acoes">
+    <a class="btn" href="#parcerias" data-goatcounter-click="clique-parcerias-topo-en">Partnerships &amp; contact</a>
+    <a class="btn fantasma" href="https://www.instagram.com/markvolkerr/" data-goatcounter-click="clique-instagram-mark-en" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+      @markvolkerr
+    </a>
+    <a class="btn fantasma" href="#galeria">See the art</a>
+  </div>
+  </div>
+  <figure class="retrato">
+    <div class="moldura" id="retrato-moldura">
+      <img class="ativo" src="/img/retrato-1.jpg" alt="Mark Volker with long hair and round glasses, in a striped shirt and tie, throwing the horns on a bar staircase, in black and white">
+      <img src="/img/retrato-2.jpg" alt="Mark Volker in a cap and black clothes, playing acoustic guitar against a pillar at night" loading="lazy">
+      <img src="/img/retrato-3.jpg" alt="Mark Volker in a leather jacket and a gothic cross necklace, throwing the horns" loading="lazy">
+      <img src="/img/retrato-4.jpg" alt="Mark Volker in profile, wearing sunglasses, in front of the Eiffel Tower at dusk" loading="lazy">
+      <img src="/img/retrato-5.jpg" alt="Mark Volker with his hand on his chin, in black and white, in half-light" loading="lazy">
+    </div>
+    <div class="pontos" id="pontos" role="group" aria-label="Choose portrait">
+      <button type="button" aria-label="Portrait 1" aria-current="true"></button>
+      <button type="button" aria-label="Portrait 2"></button>
+      <button type="button" aria-label="Portrait 3"></button>
+      <button type="button" aria-label="Portrait 4"></button>
+      <button type="button" aria-label="Portrait 5"></button>
+    </div>
+    <figcaption>The man himself, by half-light</figcaption>
+  </figure>
+</section>
+
+<style>
+.secao{padding:clamp(3rem,8vw,5rem) 0;border-top:1px solid rgba(179,148,112,.18)}
+.secao h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,2.8rem);line-height:1.1;margin:.7rem 0 1.6rem}
+.secao h2 i{color:var(--carmesim)}
+.prosa p{max-width:62ch;margin:0 0 1.1rem}
+.prosa p:first-of-type::first-letter{font-family:var(--fraktur);float:left;font-size:4.6rem;line-height:.8;padding:.35rem .6rem 0 0;color:var(--carmesim)}
+.citacao{margin:2.2rem 0 0;padding:1.2rem 0 1.2rem 1.4rem;border-left:2px solid var(--carmesim);font-style:italic;font-size:1.45rem;color:var(--sepia);max-width:44ch}
+</style>
+<section class="wrap secao" id="quem" aria-labelledby="quem-t">
+  <span class="rotulo">Chapter I &nbsp;·&nbsp; for those who don't know him yet</span>
+  <h2 id="quem-t">Who is <i>Mark Volker</i></h2>
+  <div class="prosa">
+    <p>Mark Volker is a creature of the small hours. He lives among heavy riffs, candlelit RPG tables, game screens glowing late into the night and the cold mist of the Serra Catarinense highlands in southern Brazil.</p>
+    <p>A metalhead, a nerd and an alternative soul, in that order or any other. He collects gigs and festivals, campaigns that last for months, characters with dark pasts, and a curiosity about how machines work and how they defend themselves.</p>
+    <p>This is his home away from social media: a place for newcomers to learn what to expect. Plenty of loud music, talk about games and stories, and an aesthetic that prefers the dim.</p>
+  </div>
+  <blockquote class="citacao">“Every good story begins when the lights go out.”</blockquote>
+</section>
+
+<style>
+.dominios{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0;border:1px solid rgba(179,148,112,.2)}
+.dominios li{padding:1.6rem 1.5rem 1.7rem;border:1px solid rgba(179,148,112,.12);background:linear-gradient(160deg,rgba(42,29,22,.55),rgba(11,8,7,.2));position:relative;transition:background .4s}
+.dominios li:hover{background:linear-gradient(160deg,rgba(163,17,31,.22),rgba(11,8,7,.25))}
+.dominios .num{font-family:var(--fraktur);font-size:1.9rem;color:var(--carmesim);line-height:1}
+.dominios h3{font-family:var(--serif);font-size:1.6rem;font-weight:600;margin:.5rem 0 .4rem}
+.dominios p{margin:0;color:var(--sepia);font-size:1.1rem;line-height:1.5}
+</style>
+<section class="wrap secao" id="dominios" aria-labelledby="dom-t">
+  <span class="rotulo">Chapter II &nbsp;·&nbsp; the grimoire</span>
+  <h2 id="dom-t">Mark's <i>realms</i></h2>
+  <ul class="dominios">
+    <li><span class="num">I</span><h3>Metal &amp; Rock</h3><p>Riffs, distortion and mosh pits. Festivals in the highlands and big tours, wherever he has to go.</p></li>
+    <li><span class="num">II</span><h3>RPG tables</h3><p>Rolling dice, cruel game masters, characters with secrets and campaigns that become legend.</p></li>
+    <li><span class="num">III</span><h3>Games</h3><p>Dark worlds, impossible bosses and whole nights of “just one more match”.</p></li>
+    <li><span class="num">IV</span><h3>Cybersecurity</h3><p>Technology, hackers and the hidden side of machines. The curiosity of someone who wants to know how doors get locked.</p></li>
+    <li><span class="num">V</span><h3>Fashion, lenses &amp; cosplay</h3><p>Leather, chains and gothic crosses. Photo shoots in the dim and characters brought to life in cosplay.</p></li>
+    <li><span class="num">VI</span><h3>History &amp; maps</h3><p>Castles, fallen empires and ancient borders. The past has the best horror stories.</p></li>
+  </ul>
+</section>
+
+<style>
+.par-dados{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));gap:1px;background:rgba(163,17,31,.45);border:1px solid rgba(163,17,31,.45)}
+.par-dados li{background:var(--noite);padding:1.2rem 1.3rem}
+.par-dados b{display:block;font-family:var(--fraktur);font-weight:400;font-size:2.7rem;line-height:1;color:var(--pergaminho)}
+.par-dados span{display:block;margin-top:.5rem;font-size:1.05rem;line-height:1.35;color:var(--sepia)}
+.par-lista{list-style:none;margin:0 0 2rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));gap:1px;background:rgba(179,148,112,.22);border:1px solid rgba(179,148,112,.22)}
+.par-lista li{background:var(--noite);padding:1.3rem 1.3rem 1.4rem}
+.par-lista h3{font-size:1.3rem;font-weight:600;margin:0 0 .4rem}
+.par-lista p{margin:0;color:var(--sepia);font-size:1.08rem;line-height:1.45}
+.par-intro{max-width:56ch;margin:0 0 1.8rem}
+.par-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem}
+.par-cta small{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--sepia);overflow-wrap:anywhere}
+</style>
+<section class="wrap secao" id="parcerias" aria-labelledby="par-t">
+  <span class="rotulo">Chapter III &nbsp;·&nbsp; pacts and partnerships</span>
+  <h2 id="par-t">Let's seal a <i>pact</i></h2>
+  <p class="par-intro">For brands and projects that belong to Mark's night: heavy music, games, alternative fashion and technology. Original content with its own aesthetic, in no hurry to look like anything else.</p>
+  <ul class="par-dados" aria-label="Reach and audience">
+    <li><b>52%</b><span>of the audience is in the Santa Catarina highlands, Brazil</span></li>
+    <li><b>300–400</b><span>views per story, on average</span></li>
+    <li><b>4.1K</b><span>views on the best recent reel</span></li>
+  </ul>
+  <ul class="par-lista">
+    <li><h3>Content</h3><p>Reels, stories and photos on Instagram, with Mark's dark visual identity.</p></li>
+    <li><h3>Affinity</h3><p>Metal and rock, RPG and games, alternative fashion and photography, technology and cybersecurity.</p></li>
+    <li><h3>How it works</h3><p>Download the media kit to see formats and audience data. For rates and proposals, write by email.</p></li>
+  </ul>
+  <div class="par-cta">
+    <a class="btn" href="/mediakit-markvolker-en.pdf" download data-goatcounter-click="baixar-midia-kit-en">Download media kit (PDF)</a>
+    <a class="btn fantasma" href="mailto:contato@markvolker.com.br?subject=Partnership%20with%20Mark%20Volker" data-goatcounter-click="clique-pedir-valores-en">Request rates by email</a>
+    <small>contato@markvolker.com.br</small>
+  </div>
+</section>
+
+<style>
+.galeria-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:1.6rem}
+.galeria-topo h2{margin-bottom:0}
+.galeria-topo p{margin:.4rem 0 0;color:var(--sepia);font-style:italic;max-width:40ch}
+.trilho-caixa{position:relative;min-width:0}
+.trilho{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:.4rem .2rem 1.2rem;scrollbar-width:thin;scrollbar-color:var(--carmesim) transparent}
+.trilho:focus-visible{outline-offset:2px}
+.quadro{flex:0 0 auto;min-width:0;max-width:82vw;scroll-snap-align:start;margin:0}
+.quadro .tela{height:clamp(17rem,48vw,24rem);padding:10px;border:1px solid rgba(179,148,112,.35);background:linear-gradient(160deg,var(--cafe-claro),var(--noite));box-shadow:inset 0 0 0 1px rgba(163,17,31,.35)}
+.quadro img{height:100%;width:auto;max-width:calc(82vw - 22px);object-fit:cover;display:block;filter:sepia(.12) contrast(1.04)}
+.quadro figcaption{display:grid;gap:.15rem;margin-top:.7rem}
+.quadro figcaption b{font-family:var(--fraktur);font-weight:400;font-size:1.35rem;line-height:1.1;color:var(--pergaminho)}
+.quadro figcaption span{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sepia)}
+.controles{display:flex;align-items:center;gap:.8rem;margin-top:.6rem}
+.controles button{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--pergaminho);background:transparent;border:1px solid rgba(179,148,112,.45);padding:.6rem 1rem;cursor:pointer;transition:background .3s,border-color .3s}
+.controles button:hover{background:var(--carmesim);border-color:var(--brasa)}
+.controles .aviso{margin-left:auto;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sepia)}
+</style>
+<section class="wrap secao" id="galeria" aria-labelledby="gal-t">
+  <div class="galeria-topo">
+    <div>
+      <span class="rotulo">Chapter IV &nbsp;·&nbsp; the gallery</span>
+      <h2 id="gal-t">Nocturnal <i>strokes</i></h2>
+      <p>Sixteen drawings from the @ggabriel.art feed, from sketchbook to Paint.</p>
+    </div>
+    <a class="btn fantasma" href="https://www.instagram.com/ggabriel.art/" data-goatcounter-click="clique-instagram-artes-en" target="_blank" rel="noopener">See all on @ggabriel.art</a>
+  </div>
+  <div class="trilho-caixa">
+    <div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Art carousel">
+      <figure class="quadro"><div class="tela"><img src="/img/arte-01.jpg" alt="Pencil drawing in a notebook: two skeletal characters holding hands in a Halloween setting"></div><figcaption><b>This is Halloween</b><span>I · Oct 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-02.jpg" alt="Pencil drawing of a cadaverous bride and groom on notebook pages, with the title Die for Love in red"></div><figcaption><b>Die for Love</b><span>II · Oct 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-03.jpg" alt="The notebook with the Die for Love drawing, open on a wall outdoors"></div><figcaption><b>Die for Love</b><span>III · Oct 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-04.jpg" alt="The notebook with the Die for Love drawing on a wall, next to a pen" loading="lazy"></div><figcaption><b>Die for Love</b><span>IV · Oct 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-05.jpg" alt="Digital illustration of a horned warrior in black armor and a red figure with white hair" loading="lazy"></div><figcaption><b>Sentinels</b><span>V · Oct 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-06.jpg" alt="Digital illustration of a dark female figure with red eyes and a red figure fallen in a hall" loading="lazy"></div><figcaption><b>Lady Killer</b><span>VI · Sep 2026 · made in Paint, with a mouse</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-07.jpg" alt="Pen drawing of a winged creature wielding a red spear, with the words Be Divine" loading="lazy"></div><figcaption><b>Divinity</b><span>VII · Aug 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-08.jpg" alt="Pen drawing of a winged being with a crown of thorns standing on a pillar" loading="lazy"></div><figcaption><b>Ruler</b><span>VIII · Aug 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-09.jpg" alt="Pen drawing of a flayed creature with red details between angular walls" loading="lazy"></div><figcaption><b>Skincrawler</b><span>IX · Jun 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-10.jpg" alt="Blue pen drawing of a fantasy landscape with towers, knights and a creature in the center" loading="lazy"></div><figcaption><b>Untitled</b><span>X · May 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-11.jpg" alt="Blue pen drawing of a sea creature among waves, in an arabesque frame" loading="lazy"></div><figcaption><b>April/March</b><span>XI · 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-12.jpg" alt="Blue pen drawings of a mask and a pirate ship, pasted into a notebook" loading="lazy"></div><figcaption><b>Untitled</b><span>XII · May 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-13.jpg" alt="Blue pen drawing of a creature's face with sharp teeth" loading="lazy"></div><figcaption><b>Untitled</b><span>XIII · May 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-14.jpg" alt="Blue pen studies of figures and creatures pasted onto notebook pages" loading="lazy"></div><figcaption><b>Untitled</b><span>XIV · May 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-15.jpg" alt="Black and white drawing of a villain in a black helmet with a red lightsaber" loading="lazy"></div><figcaption><b>Darth Vader</b><span>XV · May 2026</span></figcaption></figure>
+      <figure class="quadro"><div class="tela"><img src="/img/arte-16.jpg" alt="Pencil drawing of a helmeted, armored warrior holding a red lightsaber" loading="lazy"></div><figcaption><b>Sith</b><span>XVI · Dec 2025</span></figcaption></figure>
+    </div>
+    <div class="controles">
+      <button type="button" id="ant" aria-label="Previous artwork">← Previous</button>
+      <button type="button" id="prox" aria-label="Next artwork">Next →</button>
+      <span class="aviso" id="aviso-auto">auto-playing</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.elo.email strong a{text-decoration:none}
+.elo.email strong a:hover{color:var(--brasa)}
+.copiar{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pergaminho);background:transparent;border:1px solid rgba(179,148,112,.45);padding:.5rem .8rem;cursor:pointer;transition:background .3s,border-color .3s}
+.copiar:hover{background:var(--carmesim);border-color:var(--brasa)}
+.elo.pendente{cursor:default;opacity:.6}
+.elo.pendente:hover{background:transparent;padding-left:.4rem}
+.encontre{display:grid;gap:0;border-top:1px solid rgba(179,148,112,.2)}
+.elo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.2rem;padding:1.4rem .4rem;border-bottom:1px solid rgba(179,148,112,.2);text-decoration:none;transition:background .35s,padding .35s}
+.elo:hover{background:rgba(163,17,31,.12);padding-left:1rem}
+.elo svg{width:1.6rem;height:1.6rem;color:var(--carmesim)}
+.elo strong{display:block;font-weight:600;font-size:1.45rem;line-height:1.2}
+.elo small{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--sepia);overflow-wrap:anywhere}
+.elo .seta{font-family:var(--mono);color:var(--sepia);transition:transform .35s,color .35s}
+.elo:hover .seta{transform:translateX(4px);color:var(--brasa)}
+</style>
+<section class="wrap secao" id="encontre" aria-labelledby="enc-t">
+  <span class="rotulo">Chapter V &nbsp;·&nbsp; follow the trail</span>
+  <h2 id="enc-t">Find Mark <i>in the shadows</i></h2>
+  <div class="encontre">
+    <a class="elo" href="https://www.instagram.com/markvolkerr/" data-goatcounter-click="clique-instagram-mark-en" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+      <span><strong>Instagram</strong><small>@markvolkerr · daily life, gigs, the aesthetic</small></span>
+      <span class="seta" aria-hidden="true">→</span>
+    </a>
+    <a class="elo" href="https://www.tiktok.com/@markvolker" data-goatcounter-click="clique-tiktok-en" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.6 2.6 2.4 4.3 5 4.6"/></svg>
+      <span><strong>TikTok</strong><small>@markvolker · short videos, riffs and chaos</small></span>
+      <span class="seta" aria-hidden="true">→</span>
+    </a>
+    <a class="elo" href="https://www.instagram.com/ggabriel.art/" data-goatcounter-click="clique-instagram-artes-en" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l3-1 11-11-2-2L5 17z"/><path d="M14 6l2 2"/><path d="M4 20c2 0 3-1 3-1"/></svg>
+      <span><strong>Art · Instagram</strong><small>@ggabriel.art · drawings and illustrations</small></span>
+      <span class="seta" aria-hidden="true">→</span>
+    </a>
+    <div class="elo email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
+      <span><strong><a href="mailto:contato@markvolker.com.br" data-goatcounter-click="clique-email-en">Email</a></strong><small>contato@markvolker.com.br · partnerships, commissions and contact</small></span>
+      <button type="button" class="copiar" id="copiar-email" data-goatcounter-click="clique-copiar-email-en" aria-label="Copy the email contato@markvolker.com.br">Copy</button>
+    </div>
+    <a class="elo" href="https://open.spotify.com/user/gabrielrafaeli" data-goatcounter-click="clique-spotify-en" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.2-.4 7.3.8M8.6 15.4c2-.5 4-.3 5.6.6"/></svg>
+      <span><strong>Spotify</strong><small>Mark's playlists · what plays in the crypt</small></span>
+      <span class="seta" aria-hidden="true">→</span>
+    </a>
+    <a class="elo" href="https://www.last.fm/user/markvolker" data-goatcounter-click="clique-lastfm-en" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M21 12h-3"/></svg>
+      <span><strong>Last.fm</strong><small>markvolker · what's playing in the crypt</small></span>
+      <span class="seta" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+</main>
+
+<style>
+.rodape{padding:3.5rem 0 3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:baseline;border-top:1px solid rgba(179,148,112,.18)}
+.rodape .assinatura{font-family:var(--fraktur);font-size:2rem;color:var(--carmesim)}
+.rodape p{margin:0;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--sepia);text-transform:uppercase}
+</style>
+<footer class="wrap rodape">
+  <span class="assinatura">M. Volker</span>
+  <p>contato@markvolker.com.br &nbsp;·&nbsp; © 2026 · Written by candlelight in the Serra Catarinense highlands</p>
+</footer>
+
+<script>
+(function(){
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // lanterna carmesim que segue o cursor
+  window.addEventListener('pointermove', function(e){
+    document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+    document.documentElement.style.setProperty('--my', e.clientY + 'px');
+  }, {passive:true});
+
+  var c = document.getElementById('nevoa');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), W, H, dpr, nuvens = [], brasas = [];
+  function tamanho(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function semear(){
+    nuvens = []; brasas = [];
+    for (var i=0;i<14;i++) nuvens.push({x:Math.random()*W, y:H*(.25+Math.random()*.8), r:180+Math.random()*260, v:.08+Math.random()*.18, a:.035+Math.random()*.05, tom:Math.random()<.3});
+    var n = Math.round(Math.min(46, W/28));
+    for (var j=0;j<n;j++) brasas.push(novaBrasa(true));
+  }
+  function novaBrasa(qualquer){
+    return {x:Math.random()*W, y:qualquer?Math.random()*H:H+10, v:.15+Math.random()*.45, s:.6+Math.random()*1.6, f:Math.random()*6.28, a:.25+Math.random()*.6};
+  }
+  function quadro(){
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (var i=0;i<nuvens.length;i++){
+      var n = nuvens[i];
+      var g = ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r);
+      var cor = n.tom ? '120,20,28' : '150,120,95';
+      g.addColorStop(0,'rgba('+cor+','+n.a+')');
+      g.addColorStop(1,'rgba('+cor+',0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,6.283); ctx.fill();
+      if (!reduz){ n.x += n.v; if (n.x - n.r > W) n.x = -n.r; }
+    }
+    for (var j=0;j<brasas.length;j++){
+      var b = brasas[j];
+      ctx.fillStyle = 'rgba(212,42,54,'+(b.a*(.6+.4*Math.sin(b.f)))+')';
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.s,0,6.283); ctx.fill();
+      if (!reduz){
+        b.y -= b.v; b.f += .05; b.x += Math.sin(b.f)*.25;
+        if (b.y < -10) brasas[j] = novaBrasa(false);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    if (!reduz) requestAnimationFrame(quadro);
+  }
+  tamanho(); semear(); quadro();
+
+  // copiar o e-mail
+  var bCopiar = document.getElementById('copiar-email');
+  if (bCopiar) bCopiar.addEventListener('click', function(){
+    function ok(){ bCopiar.textContent = 'Copied'; setTimeout(function(){ bCopiar.textContent = 'Copy'; }, 2000); }
+    try {
+      navigator.clipboard.writeText('contato@markvolker.com.br').then(ok, function(){ bCopiar.textContent = 'Select and copy'; });
+    } catch(e){ bCopiar.textContent = 'Select and copy'; }
+  });
+
+  // retratos do topo: troca suave a cada 5 s, com pontinhos para escolher
+  var fotos = document.querySelectorAll('#retrato-moldura img');
+  var pontos = document.querySelectorAll('#pontos button');
+  if (fotos.length){
+    var fAtual = 0, fPausa = false;
+    function mostrar(i){
+      fotos[fAtual].classList.remove('ativo'); pontos[fAtual].removeAttribute('aria-current');
+      fAtual = (i + fotos.length) % fotos.length;
+      fotos[fAtual].classList.add('ativo'); pontos[fAtual].setAttribute('aria-current','true');
+    }
+    for (var k=0;k<pontos.length;k++) (function(k){ pontos[k].addEventListener('click', function(){ mostrar(k); }); })(k);
+    var ret = document.querySelector('.retrato');
+    ret.addEventListener('pointerenter', function(){ fPausa = true; });
+    ret.addEventListener('pointerleave', function(){ fPausa = false; });
+    if (!reduz) setInterval(function(){ if (!fPausa && !document.hidden) mostrar(fAtual+1); }, 5000);
+  }
+
+  // carrossel da galeria: setas, teclado e passagem automática
+  var trilho = document.getElementById('trilho');
+  if (trilho){
+    var itens = trilho.querySelectorAll('.quadro');
+    function atual(){
+      var x = trilho.scrollLeft, melhor = 0, dist = 1e9;
+      for (var i=0;i<itens.length;i++){ var d = Math.abs(itens[i].offsetLeft - trilho.offsetLeft - x); if (d < dist){ dist = d; melhor = i; } }
+      return melhor;
+    }
+    function ir(i){
+      var n = itens.length; i = (i + n) % n;
+      trilho.scrollTo({left: itens[i].offsetLeft - trilho.offsetLeft, behavior: reduz ? 'auto' : 'smooth'});
+    }
+    document.getElementById('ant').addEventListener('click', function(){ ir(atual()-1); });
+    function noFim(){ return trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4; }
+    function proxima(){ if (noFim()) ir(0); else ir(atual()+1); }
+    document.getElementById('prox').addEventListener('click', proxima);
+    trilho.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); proxima(); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); ir(atual()-1); }
+    });
+    var pausado = false, aviso = document.getElementById('aviso-auto');
+    var caixa = trilho.parentNode;
+    caixa.addEventListener('pointerenter', function(){ pausado = true; aviso.textContent = 'paused'; });
+    caixa.addEventListener('pointerleave', function(){ pausado = false; aviso.textContent = 'auto-playing'; });
+    caixa.addEventListener('focusin', function(){ pausado = true; aviso.textContent = 'paused'; });
+    caixa.addEventListener('focusout', function(){ pausado = false; aviso.textContent = 'auto-playing'; });
+    if (reduz){ aviso.textContent = 'use the arrows'; }
+    else setInterval(function(){ if (!pausado && !document.hidden) proxima(); }, 4200);
+  }
+  window.addEventListener('resize', function(){ tamanho(); semear(); if (reduz) quadro(); });
+})();
+</script>
+<script data-goatcounter="https://markvolker.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
